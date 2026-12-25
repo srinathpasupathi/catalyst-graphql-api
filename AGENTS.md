@@ -40,11 +40,11 @@ Never pick an organization or project for the user, and never deploy without a y
 - Always `zcAuth.init(req, { scope: 'admin' })`, or `'user'` for a signed-in user, in every request. Then `new Datastore(app)`: always pass the app, so calls run with the scope you chose.
 - `executeZCQLQuery` gives rows wrapped in the table name. Numbers are text.
 - ZCQL has no bound parameters. Only checked digits and checked request keys get into a query (`number` and `key` in `store.js`).
-- A query gives 300 rows at most by default and takes five `WHERE` conditions. The first row of a `LIMIT` is number 1.
+- By default, a query gives at most 300 rows and takes at most five `WHERE` conditions. The first row of a `LIMIT` is number 1.
 - `insertRow` fails with `DUPLICATE_VALUE` when a unique value exists. Use that for claims. A conditional UPDATE is not a lock.
 - ZCQL `=` ignores upper and lower case, a unique column does not.
 - A Data Store error with `statusCode` 429 means: too many calls at once. It becomes `BUSY`.
-- A `LIMIT` above 300 fails by default with `ZCQL QUERY ERROR`. Without a `LIMIT`, the rows after 300 are left out without an error.
+- A `LIMIT` above 300 fails by default with `ZCQL QUERY ERROR`. Without a `LIMIT`, the rows after 300 (the default) are left out without an error.
 - `ORDER BY` on two columns, `IN` with 100 IDs, and `<` on a BigInt with 16 digits work, and sort by number.
 - The text `null` (lower case only) counts as empty. In a mandatory column the insert fails with `MANDATORY_MISSING`.
 - With many requests at once, Catalyst can answer 429 before the function runs. That answer is not a GraphQL answer.

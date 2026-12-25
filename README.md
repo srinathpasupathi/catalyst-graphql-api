@@ -81,13 +81,13 @@ The quickest way is to open the folder in a coding agent and paste the prompt fr
 
 2. **Close both tables for app users.** Open [Scopes & Permissions](https://docs.catalyst.zoho.com/en/cloud-scale/help/data-store/scopes-and-permissions/) and clear every permission of **App User**. Only the function should reach them.
 
-3. **Set the key.** Put a long random value into `GRAPHQL_ACCESS_KEY`, for example from `openssl rand -hex 32`. Git ignores this copy.
+3. **Set the key.** Put a long random value into `GRAPHQL_ACCESS_KEY`, for example from `openssl rand -hex 32`. It needs at least 32 characters. Git ignores this copy.
 
    ```bash
    cp functions/graphql_api/catalyst-config.example.json functions/graphql_api/catalyst-config.json
    ```
 
-4. **Install, link and deploy.** The packages are uploaded with the function, so install them first.
+4. **Install, link and deploy.** The packages are uploaded with the function, so install them first. The deploy prints the address of the function, which is `YOUR_FUNCTION_URL` below. The project ID is in the [General settings](https://docs.catalyst.zoho.com/en/getting-started/set-up-a-catalyst-project/general-settings/) of your project, and the org ID is part of the [console URL](https://docs.catalyst.zoho.com/en/getting-started/catalyst-organizations/).
 
    ```bash
    npm run setup
@@ -190,7 +190,7 @@ The deployed function does not describe its schema, and it does not say "Did you
 
 ## Make it yours
 
-1. Change the types and resolvers in `schema.js`, and the tables and columns in `store.js`.
+1. Change the types and resolvers in `schema.js`, the checks of the input in `input.js`, and the tables and columns in `store.js`.
 2. Keep the names `...Connection` and `...Edge` for lists. The cost rule knows lists by them.
 3. Give each new table `request_key` and `sort_no`, both unique.
 4. Load rows by ID through a loader in `createContext`, never directly.
