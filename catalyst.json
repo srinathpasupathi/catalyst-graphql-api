@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "targets": ["graphql_api"],
+    "ignore": [],
+    "source": "functions"
+  }
+}

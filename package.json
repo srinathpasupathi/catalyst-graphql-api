@@ -1,0 +1,11 @@
+{
+  "name": "catalyst-graphql-api",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "npm ci --prefix functions/graphql_api",
+    "test": "node --test test/*.test.js"
+  }
+}

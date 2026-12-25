@@ -1,0 +1,13 @@
+{
+  "deployment": {
+    "name": "graphql_api",
+    "stack": "node24",
+    "type": "advancedio",
+    "env_variables": {
+      "GRAPHQL_ACCESS_KEY": "replace-me"
+    }
+  },
+  "execution": {
+    "main": "index.js"
+  }
+}
